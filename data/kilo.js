@@ -1,0 +1,58 @@
+// Kilo CLI — fonte: https://kilo.ai/docs/cli
+AgentDocs.register({
+  "id": "kilo",
+  "title": "Kilo CLI",
+  "color": "#c9a400",
+  "description": "Comandos de barra do Kilo CLI e principais subcomandos do terminal.",
+  "checked": "2026-12-02",
+  "sources": [
+    {
+      "label": "CLI — Kilo",
+      "url": "https://kilo.ai/docs/cli"
+    }
+  ],
+  "commands": [
+    {"name":"/sessions","description":"Troca de sessão. Aliases: /resume, /continue."},
+    {"name":"/new","description":"Nova sessão. Alias: /clear."},
+    {"name":"/share","description":"Compartilha a sessão; /unshare desfaz."},
+    {"name":"/rename","description":"Renomeia a sessão."},
+    {"name":"/timeline","description":"Pula para uma mensagem."},
+    {"name":"/fork","description":"Bifurca a partir de uma mensagem."},
+    {"name":"/compact","description":"Resume a sessão. Alias: /summarize."},
+    {"name":"/undo","description":"Desfaz a mensagem anterior; /redo refaz."},
+    {"name":"/copy","description":"Copia a última resposta; /copy-session copia a transcrição."},
+    {"name":"/export","description":"Exporta a transcrição."},
+    {"name":"/resume-claude","syntax":"/resume-claude [uuid]","description":"Importa uma sessão do Claude Code."},
+    {"name":"/resume-codex","syntax":"/resume-codex [uuid]","description":"Importa uma sessão do Codex."},
+    {"name":"/move","description":"Move a sessão para outro diretório."},
+    {"name":"/diff","description":"Visualizador de diff."},
+    {"name":"/timestamps","description":"Mostra ou esconde horários."},
+    {"name":"/thinking","description":"Mostra ou esconde o raciocínio."},
+    {"name":"/models","description":"Troca o modelo."},
+    {"name":"/agents","description":"Troca o agente."},
+    {"name":"/mcps","description":"Liga ou desliga MCPs."},
+    {"name":"/connect","description":"Conecta um provedor."},
+    {"name":"/status","description":"Status."},
+    {"name":"/about","description":"Versão, caminhos e provedor."},
+    {"name":"/themes","description":"Tema."},
+    {"name":"/help","description":"Ajuda."},
+    {"name":"/reload","description":"Recarrega configuração, skills, agentes e comandos."},
+    {"name":"/editor","description":"Editor externo."},
+    {"name":"/auto-approve","description":"Aprovação automática. Aliases: /autoapprove, /approve-all."},
+    {"name":"/caffeinate","description":"Impede o computador de dormir."},
+    {"name":"/privacy","description":"Modo privacidade (borra dados pessoais)."},
+    {"name":"/exit","description":"Sai. Aliases: /quit, /q."},
+    {"name":"/profile","description":"Perfil no Kilo Gateway. Aliases: /me, /whoami."},
+    {"name":"/teams","description":"Troca de equipe no Kilo Gateway."},
+    {"name":"/remote","description":"Acesso do Cloud Agent."},
+    {"name":"/init","description":"Cria ou atualiza o AGENTS.md."},
+    {"name":"/review","description":"Revisa mudanças."},
+    {"name":"/goal","syntax":"/goal [objetivo|pause|resume|clear]","description":"Meta da sessão."},
+    {"name":"kilo run","syntax":"kilo run [mensagem]","description":"Roda com uma mensagem, sem TUI."},
+    {"name":"kilo models","syntax":"kilo models [provedor]","description":"Lista modelos."},
+    {"name":"kilo auth","description":"Provedores e credenciais."},
+    {"name":"kilo mcp","description":"Servidores MCP."},
+    {"name":"kilo stats","description":"Uso de tokens e custos."},
+    {"name":"kilo upgrade","syntax":"kilo upgrade [versão]","description":"Atualiza o kilo."}
+  ]
+});

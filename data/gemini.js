@@ -1,0 +1,56 @@
+// Gemini CLI — fonte: https://geminicli.com/docs/reference/commands
+AgentDocs.register({
+  "id": "gemini",
+  "title": "Gemini CLI",
+  "color": "#4c6ef5",
+  "description": "Lista completa dos comandos /, @ e ! do agente de terminal do Google.",
+  "checked": "2026-12-02",
+  "sources": [
+    {
+      "label": "CLI commands — Gemini CLI",
+      "url": "https://geminicli.com/docs/reference/commands"
+    }
+  ],
+  "commands": [
+    {"name":"/about","description":"Versão, útil ao relatar problemas."},
+    {"name":"/agents","syntax":"/agents list|reload|enable|disable|config","description":"Gerencia subagentes locais e remotos."},
+    {"name":"/auth","description":"Troca o método de autenticação."},
+    {"name":"/bug","syntax":"/bug [título]","description":"Abre um issue sobre o Gemini CLI."},
+    {"name":"/chat","description":"Alias de /resume (save, resume, list, delete, share, debug)."},
+    {"name":"/clear","description":"Limpa contexto, inicia sessão nova e limpa o terminal."},
+    {"name":"/commands","syntax":"/commands list|reload","description":"Comandos personalizados em .toml."},
+    {"name":"/compress","description":"Troca o contexto por um resumo."},
+    {"name":"/copy","description":"Copia a última saída."},
+    {"name":"/directory","syntax":"/directory add <caminhos> · show","description":"Diretórios do workspace. Alias: /dir."},
+    {"name":"/docs","description":"Abre a documentação no navegador."},
+    {"name":"/editor","description":"Escolhe o editor suportado."},
+    {"name":"/extensions","syntax":"/extensions install|list|update|enable|disable|link|config|restart|uninstall|explore","description":"Gerencia extensões."},
+    {"name":"/help","description":"Ajuda. Alias: /?."},
+    {"name":"/hooks","syntax":"/hooks list|enable|disable|enable-all|disable-all","description":"Gerencia hooks."},
+    {"name":"/ide","syntax":"/ide enable|disable|install|status","description":"Integração com IDE."},
+    {"name":"/init","description":"Gera um GEMINI.md."},
+    {"name":"/mcp","syntax":"/mcp list|desc|schema|auth|reload|enable|disable","description":"Gerencia servidores MCP."},
+    {"name":"/memory","syntax":"/memory list|refresh|show","description":"Memória dos arquivos GEMINI.md."},
+    {"name":"/model","syntax":"/model manage · set <modelo> [--persist]","description":"Configura o modelo."},
+    {"name":"/permissions","syntax":"/permissions trust [diretório]","description":"Confiança de pastas."},
+    {"name":"/plan","syntax":"/plan [copy]","description":"Modo de planejamento somente leitura."},
+    {"name":"/policies","syntax":"/policies list","description":"Políticas ativas por modo."},
+    {"name":"/privacy","description":"Aviso de privacidade e consentimento de coleta."},
+    {"name":"/quit","syntax":"/quit [--delete]","description":"Sai; --delete apaga histórico. Alias: /exit."},
+    {"name":"/restore","syntax":"/restore [tool_call_id]","description":"Restaura arquivos ao estado anterior a uma ferramenta."},
+    {"name":"/resume","syntax":"/resume list|save|resume|delete|share|debug","description":"Navega e retoma sessões e checkpoints."},
+    {"name":"/rewind","description":"Volta no histórico e opcionalmente reverte arquivos."},
+    {"name":"/settings","description":"Editor de configurações."},
+    {"name":"/setup-github","description":"Configura GitHub Actions para triagem de issues e revisão de PR."},
+    {"name":"/shells","description":"Visão de shells em segundo plano. Alias: /bashes."},
+    {"name":"/skills","syntax":"/skills list|enable|disable|reload","description":"Gerencia Agent Skills."},
+    {"name":"/stats","syntax":"/stats session|model|tools","description":"Estatísticas da sessão."},
+    {"name":"/terminal-setup","description":"Atalhos de várias linhas (VS Code, Cursor, Windsurf)."},
+    {"name":"/theme","description":"Tema visual."},
+    {"name":"/tools","syntax":"/tools [desc|nodesc]","description":"Lista ferramentas."},
+    {"name":"/upgrade","description":"Página de upgrade do Gemini Code Assist."},
+    {"name":"/vim","description":"Alterna a edição estilo vim."},
+    {"name":"@","syntax":"@<caminho>","description":"Injeta o conteúdo de arquivos no prompt."},
+    {"name":"!","syntax":"!<comando>","description":"Roda comando de shell; ! sozinho alterna o modo shell."}
+  ]
+});
