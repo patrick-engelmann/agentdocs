@@ -19,6 +19,7 @@ São **743 comandos em 20 documentações**, todos conferidos na documentação 
   - O foco vai para o título ao trocar de página.
   - Funciona só com teclado e com leitores de tela.
 - **Tema claro e escuro**, seguindo o sistema.
+- **Segurança e privacidade:** nenhum recurso de fora (fontes hospedadas no próprio site), política de segurança de conteúdo (CSP), links externos sem envio de referência e testes de segurança automáticos. Veja o [SECURITY.md](SECURITY.md).
 
 ## Documentações incluídas
 
@@ -75,6 +76,7 @@ agentdocs/
 │   │   ├── search.js          # pontuação e ranking da busca
 │   │   ├── render.js          # templates de HTML (índice, início, páginas)
 │   │   └── app.js             # eventos, rotas, menu, busca e acessibilidade
+│   ├── fonts/                 # fonte Inter hospedada no site (licença OFL junto)
 │   └── icons/
 │       └── favicon.svg
 ├── data/                      # um arquivo por documentação
@@ -83,10 +85,15 @@ agentdocs/
 │   ├── gemini.js
 │   └── …
 ├── scripts/
-│   └── validate.mjs           # valida os dados (node scripts/validate.mjs)
-├── .github/workflows/
-│   └── validate.yml           # roda a validação em cada push e pull request
+│   ├── validate.mjs           # valida os dados (node scripts/validate.mjs)
+│   └── security-test.mjs      # testes de segurança (node scripts/security-test.mjs)
+├── .github/
+│   ├── dependabot.yml         # mantém as ações do GitHub atualizadas
+│   └── workflows/
+│       ├── validate.yml       # validação e testes de segurança a cada envio
+│       └── codeql.yml         # análise de segurança do código (CodeQL)
 ├── CONTRIBUTING.md
+├── SECURITY.md                # como relatar uma vulnerabilidade
 ├── LICENSE
 └── README.md
 ```
@@ -118,7 +125,7 @@ AgentDocs.register({
 
 ## Como contribuir
 
-Veja o [CONTRIBUTING.md](CONTRIBUTING.md). Em resumo: confira na documentação oficial, edite o arquivo em `data/`, atualize o `checked` e rode `node scripts/validate.mjs`.
+Veja o [CONTRIBUTING.md](CONTRIBUTING.md). Em resumo: confira na documentação oficial, edite o arquivo em `data/`, atualize o `checked` e rode `node scripts/validate.mjs` e `node scripts/security-test.mjs`.
 
 Comandos que a documentação oficial marca como removidos ficam de fora. Skills, plugins e servidores MCP instalados pelo usuário podem criar outros comandos, que variam de pessoa para pessoa e não entram na lista.
 
