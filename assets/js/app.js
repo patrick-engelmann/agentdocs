@@ -60,6 +60,7 @@
 
   let openGroups = AD.store.get("agentdocs-open", []);
   el.tree.innerHTML = AD.renderNav(openGroups);
+  AD.paintDots(el.tree);
 
   el.tree.addEventListener("click", (event) => {
     const toggle = event.target.closest(".nav-group button");
@@ -111,6 +112,8 @@
       target = el.content.querySelector("h1");
       scrollTo(0, 0);
     }
+
+    AD.paintDots(el.content);
 
     const link = el.tree.querySelector(`a[href="#${CSS.escape(hash)}"]`);
     if (link) {
@@ -244,7 +247,11 @@
   addEventListener("hashchange", route);
   addEventListener("resize", updateHeaderHeight);
   addEventListener("scroll", () => document.body.classList.toggle("scrolled", scrollY > 900), { passive: true });
-  media.onTouchChange(() => { if (el.content.querySelector(".stats")) el.content.innerHTML = AD.renderHome(); });
+  media.onTouchChange(() => {
+    if (!el.content.querySelector(".stats")) return;
+    el.content.innerHTML = AD.renderHome();
+    AD.paintDots(el.content);
+  });
 
   updateHeaderHeight();
   route();

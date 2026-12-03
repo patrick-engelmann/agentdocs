@@ -6,12 +6,36 @@
   "use strict";
 
   const { esc } = AD;
-  const dot = (color) => `<span class="dot" style="background:${esc(color)}" aria-hidden="true"></span>`;
+
+  /** Só aceita links https; qualquer outro esquema (javascript:, data:…) vira texto. */
+  const safeUrl = (url) => {
+    try {
+      const parsed = new URL(url);
+      return parsed.protocol === "https:" ? parsed.href : null;
+    } catch (_) {
+      return null;
+    }
+  };
+  const externalLink = (url, label) => {
+    const href = safeUrl(url);
+    return href
+      ? `<a href="${esc(href)}" rel="noopener noreferrer">${esc(label)}</a>`
+      : esc(label);
+  };
+
+  /** Só aceita cores #rrggbb; a cor é aplicada por AD.paintDots (sem style inline, por causa da CSP). */
+  const safeColor = (color) => (/^#[0-9a-f]{6}$/i.test(color) ? color : "#888888");
+  const dot = (color) => `<span class="dot" data-color="${safeColor(color)}" aria-hidden="true"></span>`;
+
+  /** Pinta os marcadores de cor depois que o HTML entra na página. */
+  AD.paintDots = (root) => {
+    AD.$$(".dot[data-color]", root).forEach((el) => { el.style.backgroundColor = el.dataset.color; });
+  };
 
   const footer = () => `
     <footer class="footer">
       <p>© 2026 Patrick Engelmann. AgentDocs é software livre, licenciado sob a
-        <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0</a>.</p>
+        <a href="https://www.gnu.org/licenses/gpl-3.0.html" rel="noopener noreferrer">GPL-3.0</a>.</p>
       <p>Nomes de produtos e marcas citados pertencem aos seus respectivos donos.
         Conteúdo baseado na documentação oficial de cada ferramenta.</p>
     </footer>`;
@@ -82,7 +106,7 @@
     <h1 tabindex="-1">${esc(doc.title)}</h1>
     <p class="lead">${esc(doc.description)}</p>
     <p class="source">Fonte oficial:
-      ${doc.sources.map((s) => `<a href="${esc(s.url)}">${esc(s.label)}</a>`).join(" · ")}
+      ${doc.sources.map((s) => externalLink(s.url, s.label)).join(" · ")}
       — verificado em ${AD.formatDate(doc.checked)}.<span class="sr-only"> ${doc.commands.length} itens, cada um com título de nível 2.</span>
     </p>
     ${doc.commands.map(commandCard).join("")}
