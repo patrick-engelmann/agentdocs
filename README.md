@@ -47,10 +47,10 @@ São **743 comandos em 20 documentações**, todos conferidos na documentação 
 
 ## Como usar
 
-O site é um único arquivo, `index.html`, sem dependências nem etapa de build.
+O site é estático, sem dependências nem etapa de build.
 
-- **Localmente:** baixe o repositório e abra o `index.html` no navegador.
-- **Online:** ative o GitHub Pages em *Settings → Pages*, escolha o branch `main` e a pasta raiz. O site fica disponível em `https://<seu-usuario>.github.io/<nome-do-repositório>/`.
+- **Localmente:** baixe o repositório e abra o `index.html` no navegador. Funciona até sem servidor.
+- **Online:** ative o GitHub Pages em *Settings → Pages*, escolha o branch `main` e a pasta raiz. O site fica disponível em `https://patrick-engelmann.github.io/agentdocs/`.
 
 ### Atalhos
 
@@ -64,36 +64,61 @@ O site é um único arquivo, `index.html`, sem dependências nem etapa de build.
 ## Estrutura do projeto
 
 ```
-.
-├── index.html   # o site inteiro: HTML, CSS, JavaScript e os dados
+agentdocs/
+├── index.html                 # estrutura da página e ordem dos scripts
+├── assets/
+│   ├── css/
+│   │   └── styles.css         # todo o visual: temas, layout e responsivo
+│   ├── js/
+│   │   ├── utils.js           # funções auxiliares ($, esc, slug, datas, mídia)
+│   │   ├── registry.js        # AgentDocs.register() e índice de comandos
+│   │   ├── search.js          # pontuação e ranking da busca
+│   │   ├── render.js          # templates de HTML (índice, início, páginas)
+│   │   └── app.js             # eventos, rotas, menu, busca e acessibilidade
+│   └── icons/
+│       └── favicon.svg
+├── data/                      # um arquivo por documentação
+│   ├── cc-slash.js            # Claude Code — comandos de barra
+│   ├── codex.js
+│   ├── gemini.js
+│   └── …
+├── scripts/
+│   └── validate.mjs           # valida os dados (node scripts/validate.mjs)
+├── .github/workflows/
+│   └── validate.yml           # roda a validação em cada push e pull request
+├── CONTRIBUTING.md
+├── LICENSE
 └── README.md
 ```
 
-Os comandos ficam no array `D`, dentro do `<script>` do `index.html`. Cada documentação tem este formato:
+### Como o código funciona
+
+1. `utils.js` e `registry.js` criam o objeto global `AgentDocs`.
+2. Cada arquivo de `data/` chama `AgentDocs.register({...})` com uma documentação.
+3. `search.js` e `render.js` adicionam a busca e os templates.
+4. `app.js` liga tudo: desenha o índice, responde às rotas (`#inicio`, `#ollama`, `#ollama-pull`), à busca e aos botões.
+
+Os scripts são clássicos (não módulos ES) para o site funcionar também abrindo o `index.html` direto do disco.
+
+### Formato dos dados
 
 ```js
-{
-  id: "ollama",                      // usado no link: #ollama
-  t: "Ollama",                       // título
-  c: "#343a40",                      // cor do marcador
-  d: "Rodar, baixar e gerenciar modelos de IA localmente.",
-  src: [["CLI Reference — Ollama", "https://docs.ollama.com/cli"]],
-  e: [
-    // [nome, sintaxe, descrição, exemplo opcional]
-    ["run", "ollama run <modelo> [prompt]", "Roda um modelo…", "ollama run gemma4"]
+AgentDocs.register({
+  "id": "ollama",                    // link da seção: #ollama
+  "title": "Ollama",
+  "color": "#343a40",                // cor do marcador
+  "description": "Rodar, baixar e gerenciar modelos de IA localmente.",
+  "checked": "2026-12-02",           // data da última verificação
+  "sources": [{ "label": "CLI Reference — Ollama", "url": "https://docs.ollama.com/cli" }],
+  "commands": [
+    {"name":"pull","syntax":"ollama pull <modelo>","description":"Baixa um modelo."}
   ]
-}
+});
 ```
-
-A constante `UPD` guarda a data da última verificação, que aparece no site.
 
 ## Como contribuir
 
-1. Confira o comando na documentação oficial da ferramenta.
-2. Edite a entrada no array `D` do `index.html`. Escreva em português, de forma neutra e sem primeira pessoa.
-3. Se a seção for nova, inclua o link da fonte oficial em `src`.
-4. Atualize a constante `UPD` com a data da verificação.
-5. Abra um pull request explicando o que mudou e de onde veio a informação.
+Veja o [CONTRIBUTING.md](CONTRIBUTING.md). Em resumo: confira na documentação oficial, edite o arquivo em `data/`, atualize o `checked` e rode `node scripts/validate.mjs`.
 
 Comandos que a documentação oficial marca como removidos ficam de fora. Skills, plugins e servidores MCP instalados pelo usuário podem criar outros comandos, que variam de pessoa para pessoa e não entram na lista.
 
