@@ -4,7 +4,9 @@
 
 O AgentDocs reúne em um só lugar, com busca instantânea, os comandos que você digita em agentes de programação com IA (como `/compact`, `/model` e `/review`) e nas ferramentas que rodam modelos de IA (como `ollama run` e `vllm serve`). É inspirado no [DevDocs](https://devdocs.io).
 
-São **743 comandos em 20 documentações**, todos conferidos na documentação oficial de cada projeto. A última verificação foi em **02/12/2026**.
+Os comandos são baseados na documentação oficial de cada projeto, com o link da fonte em cada seção. O site mostra o total de comandos e a data da última verificação de cada ferramenta.
+
+**Acesse:** https://patrick-engelmann.github.io/agentdocs/
 
 ## Recursos
 
@@ -12,6 +14,7 @@ São **743 comandos em 20 documentações**, todos conferidos na documentação 
 - **Índice lateral** com grupos que abrem e fecham. O site lembra quais grupos você deixou abertos.
 - **Ficha de cada comando** com sintaxe, descrição e, quando útil, um exemplo com botão de copiar.
 - **Fonte oficial** em cada seção, com o link da documentação e a data da verificação.
+- **Atualização semanal:** toda segunda-feira os comandos são conferidos de novo nas fontes oficiais, e as mudanças chegam por um pull request revisado antes de entrar no site.
 - **Link direto** para cada seção e cada comando (por exemplo `#cc-slash-compact`).
 - **Celular:** layout próprio, menu em gaveta e botão de voltar ao topo. Em telas de toque, as instruções falam em tocar, não em teclas.
 - **Acessibilidade:**
@@ -23,35 +26,35 @@ São **743 comandos em 20 documentações**, todos conferidos na documentação 
 
 ## Documentações incluídas
 
-| Documentação | Itens | Fonte oficial |
-|---|---:|---|
-| Claude Code — comandos de barra | 126 | [Commands — Claude Code Docs](https://code.claude.com/docs/en/commands) |
-| Claude Code — CLI | 24 | [CLI reference — Claude Code Docs](https://code.claude.com/docs/en/cli-reference) |
-| OpenAI Codex CLI | 68 | [Developer commands — Codex](https://learn.chatgpt.com/docs/developer-commands.md?surface=cli) |
-| Gemini CLI | 40 | [CLI commands — Gemini CLI](https://geminicli.com/docs/reference/commands) |
-| Aider | 43 | [In-chat commands — aider](https://aider.chat/docs/usage/commands.html) |
-| GitHub Copilot CLI | 98 | [Command-line commands — GitHub Docs](https://docs.github.com/en/copilot/reference/cli-command-reference) |
-| GitHub Copilot Chat | 26 | [Chat cheat sheet — GitHub Docs](https://docs.github.com/copilot/reference/chat-cheat-sheet) |
-| Cursor CLI | 35 | [Slash commands — Cursor Docs](https://cursor.com/docs/cli/reference/slash-commands) |
-| OpenCode | 11 | [TUI — OpenCode](https://opencode.ai/docs/cli/tui) |
-| Qwen Code | 83 | [Commands — Qwen Code](https://qwenlm.github.io/qwen-code-docs/en/users/features/commands) |
-| Kiro CLI | 53 | [Slash commands — Kiro](https://kiro.dev/docs/reference/slash-commands/) |
-| Kilo CLI | 42 | [CLI — Kilo](https://kilo.ai/docs/cli) |
-| goose | 27 | [CLI Commands — goose](https://goose-docs.ai/docs/guides/goose-cli-commands) |
-| LM Studio (lms) | 16 | [lms — LM Studio](https://lmstudio.ai/docs/cli) |
-| llama.cpp | 4 | [llama.cpp — GitHub](https://github.com/ggml-org/llama.cpp) |
-| MCP — protocolo | 12 | [Especificação MCP](https://modelcontextprotocol.io/specification/latest) |
-| Ollama | 12 | [CLI Reference — Ollama](https://docs.ollama.com/cli) |
-| Hugging Face CLI (hf) | 9 | [CLI guide — huggingface_hub](https://huggingface.co/docs/huggingface_hub/en/guides/cli) |
-| vLLM | 7 | [vLLM CLI Guide](https://docs.vllm.ai/en/latest/cli/) |
-| llm (Simon Willison) | 7 | [LLM documentation](https://llm.datasette.io/en/stable/) |
+| Documentação | Fonte oficial |
+|---|---|
+| Claude Code — comandos de barra | [Commands — Claude Code Docs](https://code.claude.com/docs/en/commands) |
+| Claude Code — CLI | [CLI reference — Claude Code Docs](https://code.claude.com/docs/en/cli-reference) |
+| OpenAI Codex CLI | [Developer commands — Codex](https://learn.chatgpt.com/docs/developer-commands.md?surface=cli) |
+| Gemini CLI | [CLI commands — Gemini CLI](https://geminicli.com/docs/reference/commands) |
+| Aider | [In-chat commands — aider](https://aider.chat/docs/usage/commands.html) |
+| GitHub Copilot CLI | [Command-line commands — GitHub Docs](https://docs.github.com/en/copilot/reference/cli-command-reference) |
+| GitHub Copilot Chat | [Chat cheat sheet — GitHub Docs](https://docs.github.com/copilot/reference/chat-cheat-sheet) |
+| Cursor CLI | [Slash commands — Cursor Docs](https://cursor.com/docs/cli/reference/slash-commands) |
+| OpenCode | [TUI — OpenCode](https://opencode.ai/docs/cli/tui) |
+| Qwen Code | [Commands — Qwen Code](https://qwenlm.github.io/qwen-code-docs/en/users/features/commands) |
+| Kiro CLI | [Slash commands — Kiro](https://kiro.dev/docs/reference/slash-commands/) |
+| Kilo CLI | [CLI — Kilo](https://kilo.ai/docs/cli) |
+| goose | [CLI Commands — goose](https://goose-docs.ai/docs/guides/goose-cli-commands) |
+| LM Studio (lms) | [lms — LM Studio](https://lmstudio.ai/docs/cli) |
+| llama.cpp | [llama.cpp — GitHub](https://github.com/ggml-org/llama.cpp) |
+| MCP — protocolo | [Especificação MCP](https://modelcontextprotocol.io/specification/latest) |
+| Ollama | [CLI Reference — Ollama](https://docs.ollama.com/cli) |
+| Hugging Face CLI (hf) | [CLI guide — huggingface_hub](https://huggingface.co/docs/huggingface_hub/en/guides/cli) |
+| vLLM | [vLLM CLI Guide](https://docs.vllm.ai/en/latest/cli/) |
+| llm (Simon Willison) | [LLM documentation](https://llm.datasette.io/en/stable/) |
 
 ## Como usar
 
 O site é estático, sem dependências nem etapa de build.
 
 - **Localmente:** baixe o repositório e abra o `index.html` no navegador. Funciona até sem servidor.
-- **Online:** ative o GitHub Pages em *Settings → Pages*, escolha o branch `main` e a pasta raiz. O site fica disponível em `https://patrick-engelmann.github.io/agentdocs/`.
+- **Online:** https://patrick-engelmann.github.io/agentdocs/ (publicado pelo GitHub Pages a partir da branch `main`).
 
 ### Atalhos
 
