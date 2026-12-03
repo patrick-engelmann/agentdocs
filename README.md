@@ -97,8 +97,12 @@ A constante `UPD` guarda a data da última verificação, que aparece no site.
 
 Comandos que a documentação oficial marca como removidos ficam de fora. Skills, plugins e servidores MCP instalados pelo usuário podem criar outros comandos, que variam de pessoa para pessoa e não entram na lista.
 
-## Aviso
+## Licença
 
-© 2026 AgentDocs. Todos os direitos reservados.
+© 2026 Patrick Engelmann.
+
+Este projeto é software livre, distribuído sob a [GNU General Public License v3.0](LICENSE). Você pode usar, estudar, modificar e redistribuir o código. Quem distribuir uma versão modificada deve mantê-la sob a mesma licença e com o código-fonte disponível.
+
+## Aviso
 
 Nomes de produtos e marcas citados pertencem aos seus respectivos donos. O conteúdo é baseado na documentação oficial de cada ferramenta, que pode mudar a qualquer momento; consulte sempre a fonte oficial antes de depender de um detalhe.
