@@ -19,7 +19,7 @@ Obrigado por ajudar a manter o AgentDocs atualizado! Toda informação do site p
    | `example` | não | Exemplo pronto para copiar. |
 
 3. Atualize o campo `checked` da documentação com a data da verificação (`AAAA-MM-DD`).
-4. Rode a validação: `node scripts/validate.mjs`.
+4. Rode a validação e os testes de segurança: `node scripts/validate.mjs` e `node scripts/security-test.mjs`.
 
 ## Adicionar uma nova documentação
 
@@ -43,13 +43,14 @@ Obrigado por ajudar a manter o AgentDocs atualizado! Toda informação do site p
    ```
 
 2. Adicione `<script src="data/minha-ferramenta.js"></script>` no `index.html`, no bloco de dados, na posição em que ela deve aparecer.
-3. Rode `node scripts/validate.mjs`.
+3. Rode `node scripts/validate.mjs` e `node scripts/security-test.mjs`.
 
 ## Regras do conteúdo
 
 - Só entram comandos que a documentação oficial lista como disponíveis. Comandos removidos saem.
 - Aliases ficam na descrição do comando principal, por exemplo "Alias: /quit.".
 - Textos em português, neutros e curtos.
+- Nada de HTML nos dados: o site mostra tudo como texto, e os testes recusam tags e links que não sejam `https`.
 - Na interface, textos de instrução devem considerar computador e celular (tocar em vez de "apertar Enter").
 
 ## Padrão de commits
@@ -70,6 +71,6 @@ Para atualizar comandos depois de conferir a documentação oficial, use `fix(da
 
 ## Antes de abrir o pull request
 
-- [ ] `node scripts/validate.mjs` passa sem erros.
+- [ ] `node scripts/validate.mjs` e `node scripts/security-test.mjs` passam sem erros.
 - [ ] O site abre no navegador sem erros no console.
 - [ ] A descrição do PR diz o que mudou e traz o link da fonte oficial.
