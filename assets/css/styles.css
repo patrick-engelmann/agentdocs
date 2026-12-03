@@ -4,6 +4,36 @@
           conteúdo → página inicial → rodapé → responsivo → movimento
    ========================================================================= */
 
+/* ---------- Fontes (hospedadas no próprio site) ---------- */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/inter-regular.woff") format("woff");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/inter-medium.woff") format("woff");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/inter-semibold.woff") format("woff");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/inter-bold.woff") format("woff");
+}
+
 /* ---------- Tokens (tema claro e escuro) ---------- */
 :root {
   color-scheme: light dark;
@@ -18,7 +48,7 @@
   --brand: #1240e0;
   --header-h: 64px; /* atualizado pelo JS com a altura real do cabeçalho */
   --font: Inter, system-ui, -apple-system, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --mono: ui-monospace, SFMono-Regular, "Cascadia Mono", Menlo, Consolas, "Liberation Mono", monospace;
 }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
@@ -136,7 +166,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* ---------- Conteúdo ---------- */
 .content { width: 100%; max-width: 860px; padding: clamp(28px, 5vw, 72px) clamp(20px, 5vw, 72px) 96px; }
 .content:focus { outline: none; }
-h1 { margin: 0 0 14px; font-size: clamp(30px, 4.4vw, 44px); line-height: 1.1; font-weight: 650; letter-spacing: -.03em; text-wrap: balance; }
+h1 { margin: 0 0 14px; font-size: clamp(30px, 4.4vw, 44px); line-height: 1.1; font-weight: 700; letter-spacing: -.03em; text-wrap: balance; }
 h1:focus, h2:focus { outline: none; }
 h1:focus-visible, h2:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
 .lead { max-width: 60ch; margin: 0 0 20px; font-size: 17px; color: var(--mute); }
